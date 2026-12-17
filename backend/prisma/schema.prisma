@@ -1,0 +1,44 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id              String         @id @default(cuid())
+  name            String
+  email           String         @unique
+  passwordHash    String
+  profileImage    String?
+  backgroundImage String?
+  universityLogo  String?
+  createdAt       DateTime       @default(now())
+  tasks           Task[]
+  resetTokens     PasswordReset[]
+}
+
+model Task {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  deadline    DateTime?
+  completed   Boolean  @default(false)
+  externalId  Int?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId, deadline])
+}
+
+model PasswordReset {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  expiresAt DateTime
+  used      Boolean  @default(false)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}

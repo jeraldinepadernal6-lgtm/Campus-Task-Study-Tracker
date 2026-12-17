@@ -1,0 +1,651 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+/* =========================
+   GLOBAL SETTINGS
+========================= */
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #202b43;
+  background: #f0f2ff;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#__nuxt {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-image: url('/images/campus-background.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* =========================
+   MAIN APPLICATION LAYOUT
+========================= */
+
+.shell {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar {
+  width: 250px;
+  min-width: 250px;
+  min-height: 100vh;
+  background: linear-gradient(160deg, #365b9c, #24477f);
+  color: white;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  flex-shrink: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+}
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: #ffffff22;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+}
+
+.brand small {
+  display: block;
+  font-size: 10px;
+  font-weight: 400;
+  opacity: .75;
+}
+
+.csu-logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  background: white;
+  border-radius: 10px;
+  padding: 4px;
+  display: block;
+}
+
+.nav-label {
+  font-size: 10px;
+  letter-spacing: 1px;
+  opacity: .65;
+  margin: 4px 10px;
+}
+
+.nav {
+  display: grid;
+  gap: 6px;
+}
+
+.nav a {
+  color: #e7efff;
+  text-decoration: none;
+  padding: 11px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+.nav a.router-link-active,
+.nav a:hover {
+  background: #7597e0;
+  color: white;
+}
+
+.sidebar-foot {
+  margin-top: auto;
+  border: 1px solid #ffffff35;
+  background: #ffffff1c;
+  border-radius: 22px;
+  text-align: center;
+  padding: 11px;
+  font-size: 12px;
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+.main {
+  flex: 1;
+  min-width: 0;
+  width: calc(100% - 250px);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* =========================
+   TOPBAR
+========================= */
+
+.topbar {
+  min-height: 70px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 35px;
+  border-bottom: 1px solid #edf0f7;
+  width: 100%;
+}
+
+.search {
+  border: 0;
+  background: #f6f7fc;
+  padding: 12px 16px;
+  border-radius: 10px;
+  width: min(420px, 55%);
+}
+
+/* =========================
+   CONTENT
+========================= */
+
+.content {
+  width: 100%;
+  max-width: none;
+  flex: 1;
+  padding: 32px 40px;
+  margin: 0;
+}
+
+/* =========================
+   DASHBOARD COMPONENTS
+========================= */
+
+.muted {
+  color: #8490a6;
+  font-size: 13px;
+}
+
+.welcome,
+.panel,
+.stat,
+.auth-card {
+  background: #fff;
+  border: 1px solid #edf0f7;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px #2e4d8510;
+}
+
+.welcome {
+  padding: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  width: 100%;
+}
+
+.welcome h1 {
+  font-size: 25px;
+  margin: 0 0 8px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 20px 0;
+  width: 100%;
+}
+
+.stat {
+  padding: 24px;
+  min-width: 0;
+}
+
+.stat strong {
+  font-size: 28px;
+  display: block;
+}
+
+.stat span {
+  color: #8490a6;
+  font-size: 12px;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 20px;
+  width: 100%;
+}
+
+.panel {
+  padding: 24px;
+  margin-bottom: 16px;
+  min-width: 0;
+}
+
+.panel h3 {
+  margin: 0 0 14px;
+  font-size: 16px;
+}
+
+.btn {
+  border: 0;
+  background: #526ed4;
+  color: white;
+  padding: 11px 17px;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+.btn.secondary {
+  background: #eef1ff;
+  color: #4c64bb;
+}
+
+.btn.danger {
+  background: #fff0f0;
+  color: #cf5555;
+}
+
+.btn.full {
+  width: 100%;
+}
+
+/* =========================
+   FORMS
+========================= */
+
+.field {
+  display: grid;
+  gap: 7px;
+  margin: 13px 0;
+}
+
+.field label {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  border: 1px solid #e3e7f0;
+  border-radius: 9px;
+  padding: 12px;
+  background: #fff;
+  color: #26334c;
+}
+
+/* =========================
+   TASKS
+========================= */
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid #f0f2f7;
+}
+
+.task:last-child {
+  border: 0;
+}
+
+.task .task-title {
+  flex: 1;
+  font-size: 13px;
+}
+
+.done {
+  text-decoration: line-through;
+  color: #9ba5b6;
+}
+
+.pill {
+  font-size: 11px;
+  border-radius: 20px;
+  padding: 5px 9px;
+  background: #fff3d9;
+  color: #b27b16;
+}
+
+.pill.green {
+  background: #e5f8ef;
+  color: #229965;
+}
+
+.bar {
+  height: 9px;
+  background: #edf0fb;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  background: #5571d7;
+  border-radius: 20px;
+}
+
+/* =========================
+   AUTHENTICATION
+========================= */
+
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: linear-gradient(135deg, #e9edff, #f5f6ff);
+}
+
+.auth-card {
+  width: min(440px, 100%);
+  padding: 32px;
+}
+
+.auth-card h1 {
+  text-align: center;
+  margin: 8px 0;
+}
+
+.auth-card p {
+  text-align: center;
+  color: #8993a7;
+  font-size: 13px;
+}
+
+.auth-logo {
+  margin: auto;
+  width: 44px;
+  height: 44px;
+  background: #5571d7;
+  color: white;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+}
+
+.auth-links {
+  text-align: center;
+  font-size: 12px;
+  margin-top: 16px;
+}
+
+.auth-links a {
+  color: #526ed4;
+}
+
+/* =========================
+   CALENDAR
+========================= */
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.day {
+  background: #fafbff;
+  border: 1px solid #eef0f7;
+  border-radius: 10px;
+  min-height: 75px;
+  padding: 8px;
+  font-size: 12px;
+  min-width: 0;
+}
+
+.day.today {
+  border: 2px solid #6680db;
+}
+
+.day small {
+  display: block;
+  color: #5470d2;
+  margin-top: 7px;
+  overflow-wrap: anywhere;
+}
+
+/* =========================
+   RESOURCES AND PROFILE
+========================= */
+
+.resource-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.resource {
+  border: 1px solid #edf0f7;
+  border-radius: 12px;
+  padding: 17px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.resource b {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.resource span {
+  font-size: 11px;
+  color: #8b96a9;
+}
+
+.profile-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.avatar {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #e9edff;
+}
+
+.notice {
+  padding: 12px;
+  background: #eef8f2;
+  color: #24845b;
+  border-radius: 9px;
+  font-size: 12px;
+  margin: 10px 0;
+}
+
+.error {
+  color: #bd4c4c;
+  font-size: 12px;
+}
+
+.mobile-menu {
+  display: none;
+}
+
+/* =========================
+   LARGE DESKTOP
+========================= */
+
+@media (min-width: 1600px) {
+  .sidebar {
+    width: 280px;
+    min-width: 280px;
+    padding: 30px 20px;
+  }
+
+  .main {
+    width: calc(100% - 280px);
+  }
+
+  .content {
+    padding: 40px 55px;
+  }
+
+  .stats {
+    gap: 24px;
+  }
+
+  .columns {
+    gap: 24px;
+  }
+}
+
+/* =========================
+   TABLETS AND SMALL LAPTOPS
+========================= */
+
+@media (max-width: 1024px) {
+  .sidebar {
+    width: 200px;
+    min-width: 200px;
+  }
+
+  .main {
+    width: calc(100% - 200px);
+  }
+
+  .content {
+    padding: 22px;
+  }
+
+  .columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 620px) {
+  .shell {
+    display: block;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-width: 0;
+    min-height: auto;
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .nav {
+    display: flex;
+    overflow-x: auto;
+  }
+
+  .nav a {
+    white-space: nowrap;
+  }
+
+  .nav-label,
+  .sidebar-foot {
+    display: none;
+  }
+
+  .main {
+    width: 100%;
+  }
+
+  .topbar {
+    min-height: 60px;
+    padding: 0 15px;
+  }
+
+  .content {
+    padding: 14px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .stat {
+    padding: 15px;
+  }
+
+  .welcome {
+    padding: 18px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .welcome h1 {
+    font-size: 20px;
+  }
+
+  .resource-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-card {
+    padding: 23px;
+  }
+
+  .calendar-grid {
+    gap: 3px;
+  }
+
+  .day {
+    min-height: 55px;
+    padding: 4px;
+    font-size: 10px;
+  }
+
+  .mobile-menu {
+    display: block;
+  }
+}

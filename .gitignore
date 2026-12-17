@@ -1,0 +1,12 @@
+node_modules
+.nuxt
+.output
+dist
+backend/.env
+backend/dev.db
+backend/uploads/*
+!backend/uploads/.gitkeep
+frontend/.env
+
+**/dev.db
+**/.data
